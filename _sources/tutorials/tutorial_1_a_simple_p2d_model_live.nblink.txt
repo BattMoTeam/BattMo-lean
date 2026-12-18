@@ -1,3 +1,0 @@
-{
-  "path" : "../../Notebooks/Examples/Tutorials/tutorial_1_a_simple_p2d_model_live.ipynb"
-}

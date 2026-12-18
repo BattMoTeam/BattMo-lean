@@ -1,3 +1,3 @@
 {
-  "path" : "../../Notebooks/Examples/Advanced/runThermalExample.ipynb"
+  "path": "../../Notebooks/Examples/Advanced/runThermalExample.ipynb"
 }

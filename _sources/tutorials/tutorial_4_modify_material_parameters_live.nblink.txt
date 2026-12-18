@@ -1,3 +1,0 @@
-{
-  "path" : "../../Notebooks/Examples/Tutorials/tutorial_4_modify_material_parameters_live.ipynb"
-}

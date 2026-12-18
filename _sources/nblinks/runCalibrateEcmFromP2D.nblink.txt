@@ -1,0 +1,3 @@
+{
+  "path": "../../Notebooks/Battery/EquivalentCircuitModel/calibration/examples/runCalibrateEcmFromP2D.ipynb"
+}

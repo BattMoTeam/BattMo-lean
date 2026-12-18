@@ -1,0 +1,624 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Tutorial 6 - Simulate Thermal Performance" href="tutorial_6_simulate_thermal_performance_live.html"><link rel="prev" title="Tutorial 4 - Modify Material Parameters" href="tutorial_4_modify_material_parameters_live.html">
+        <link rel="prefetch" href="../_static/BattMo_Logo_side.png" as="image">
+        <link rel="prefetch" href="../_static/BattMo_Logo_side_dark.png" as="image">
+
+    <link rel="shortcut icon" href="../_static/battmologo.ico"><!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
+        <title>Tutorial 5 - Simulate CC-CV Cycling - BattMo · Battery Modelling Toolbox</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx_collapse.css?v=226d88b4" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../_static/nbsphinx-code-cells.css?v=2aa19091" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=4c7ff272" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f8f8f8;
+  --color-code-foreground: black;
+  --color-brand-primary: #8c1060;
+  --color-brand-content: #8c1060;
+  --color-brand-visited: #6c0c4a;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --color-brand-primary: #f2a7d2;
+  --color-brand-content: #f2a7d2;
+  --color-brand-visited: #e08ac0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --color-brand-primary: #f2a7d2;
+  --color-brand-content: #f2a7d2;
+  --color-brand-visited: #e08ac0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">BattMo · Battery Modelling Toolbox</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo only-light" src="../_static/BattMo_Logo_side.png" alt="Light Logo"/>
+    <img class="sidebar-logo only-dark" src="../_static/BattMo_Logo_side_dark.png" alt="Dark Logo"/>
+  </div>
+  
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../basicusage.html">Your First Example</a></li>
+<li class="toctree-l1 current has-children"><a class="reference internal" href="../tutorials.html">Tutorials</a><input aria-label="Toggle navigation of Tutorials" checked="" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="tutorial_1_a_simple_p2d_model_live.html">Tutorial 1 - Your First BattMo Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorial_2_changing_control_protocol_live.html">Tutorial 2 - Change the Control Protocol</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorial_3_modify_structural_parameters_live.html">Tutorial 3 - Modify Structural Parameters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorial_4_modify_material_parameters_live.html">Tutorial 4 - Modify Material Parameters</a></li>
+<li class="toctree-l2 current current-page"><a class="current reference internal" href="#">Tutorial 5 - Simulate CC-CV Cycling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorial_6_simulate_thermal_performance_live.html">Tutorial 6 - Simulate Thermal Performance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorial_7_a_simple_p4d_model_live.html">Tutorial 7 - A Simple P4D Simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorial_8_simulate_a_multilayer_pouch_cell_live.html">Tutorial 8 - Simulate a Multilayer Pouch Cell</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorial_9_simulate_a_cylindrical_cell_live.html">Tutorial 9 - Simulate a cylindrical cell</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Input and output</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../inputparameters.html">BattMo Input</a><input aria-label="Toggle navigation of BattMo Input" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../inputparameters.html">Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../jsonexample.html">My First Json Input</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../json.html">JSON input specification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../mergestruct.html">Merging parameters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../jsonfiles.html">List of Json File Examples</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../functioninterface.html">Functional parameters</a><input aria-label="Toggle navigation of Functional parameters" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="functionInterfaceExample.html">Example of the function interface</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../controlinput.html">Control models</a><input aria-label="Toggle navigation of Control models" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="runControlExamples.html">Examples of the different control policies</a></li>
+<li class="toctree-l3"><a class="reference internal" href="runTimeControlExample.html">Example of function control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="runGenericStepControlSimple.html">Example using generic control input</a></li>
+<li class="toctree-l3"><a class="reference internal" href="runGenericStepControlCycle.html">Example using generic control input with cycles</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../parsets.html">Parameter sets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../units.html">Units</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../output.html">BattMo output</a><input aria-label="Toggle navigation of BattMo output" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="exploreOutput.html">Simulation Output Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../staticspec.html">Cell Specifications</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../geometryinput.html">Battery Geometries</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Models</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../batteryphysics.html">Battery Physics</a><input aria-label="Toggle navigation of Battery Physics" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="runThermalExample.html">Thermal simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="runOnlyThermal.html">Comparison between coupled and uncoupled thermal simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="runBolaySEI.html">Simulation with Surface Electrolyte Interface (SEI)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="runSiliconGraphiteBattery.html">Simulation of a composite active material</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../plating.html">Lithium Plating</a><input aria-label="Toggle navigation of Lithium Plating" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="runSPMplating.html">Run stand-alone active material model with lithium plating</a></li>
+<li class="toctree-l3"><a class="reference internal" href="runCellPlating.html">Lithium plating example</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="runSwellingExample.html">Silicon Swelling Example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../soliddiffusion.html">Solid Diffusion Models</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../equivalentcircuitmodels.html">EIS and Equivalent Circuit Models</a><input aria-label="Toggle navigation of EIS and Equivalent Circuit Models" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="runImpedanceScript.html">Battery impedance computation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="runImpedanceExplorer.html">Exploring interactively the impact of the P2D parameters on EIS output</a></li>
+<li class="toctree-l2"><a class="reference internal" href="runEquivalentCircuitModel.html">Time Simulation of an ECM model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="runCalibrateEcmFromP2D.html">Calibration ECM model from P2D model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="runFittingTime.html">ECM fitting from time dependent measurements</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../elchemsystems.html">Other Electro-Chemical Systems</a><input aria-label="Toggle navigation of Other Electro-Chemical Systems" class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" role="switch" type="checkbox"/><label for="toctree-checkbox-9"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../publishedExamples/runElectrolyser.html">Alkaline Membrane Electrolyser</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../protonicmembrane.html">Proton Ceramic Membrane</a><input aria-label="Toggle navigation of Proton Ceramic Membrane" class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" role="switch" type="checkbox"/><label for="toctree-checkbox-10"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../publishedExamples/runProtonicMembrane.html">Proton Ceramic Membrane</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../publishedExamples/runGasSupply.html">Gas Supply</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../publishedExamples/runProtonicCell.html">Full Cell</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../optimisation.html">Optimization</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../modeling.html">Modeling with BattMo</a><input aria-label="Toggle navigation of Modeling with BattMo" class="toctree-checkbox" id="toctree-checkbox-11" name="toctree-checkbox-11" role="switch" type="checkbox"/><label for="toctree-checkbox-11"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../modelingGuide/part_1_battery_modeling_guide.html">Part1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modelingGuide/part_2_battery_modeling_guide.html">Part2</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Developer</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../battmointernals.html">BattMo Internals</a><input aria-label="Toggle navigation of BattMo Internals" class="toctree-checkbox" id="toctree-checkbox-12" name="toctree-checkbox-12" role="switch" type="checkbox"/><label for="toctree-checkbox-12"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../architecture.html">BattMo Model Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../computationalGraph/graphdoc.html">Computational Graph</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../programminginterfaces.html">Programming Interfaces</a><input aria-label="Toggle navigation of Programming Interfaces" class="toctree-checkbox" id="toctree-checkbox-13" name="toctree-checkbox-13" role="switch" type="checkbox"/><label for="toctree-checkbox-13"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../juliabridge.html">BattMo Julia bridge</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../app.html">BattMoApp</a><input aria-label="Toggle navigation of BattMoApp" class="toctree-checkbox" id="toctree-checkbox-14" name="toctree-checkbox-14" role="switch" type="checkbox"/><label for="toctree-checkbox-14"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../app_features.html">Features</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../app_troubleshooting.html">Troubleshooting</a><input aria-label="Toggle navigation of Troubleshooting" class="toctree-checkbox" id="toctree-checkbox-15" name="toctree-checkbox-15" role="switch" type="checkbox"/><label for="toctree-checkbox-15"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../app_unnatural_artifacts.html">Unnatural artifacts</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../app_unsuccessful_simulation.html">Unsuccessful simulation</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../octave.html">Octave</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../seealso.html">See Also</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../bibliography.html">References</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="https://github.com/BattMoTeam/BattMo/blob/main/Documentation/nblinks/tutorial_5_simulate_CCCV_cycling_live.nblink?plain=true" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div><div class="edit-this-page">
+  <a class="muted-link" href="https://github.com/BattMoTeam/BattMo/edit/main/Documentation/nblinks/tutorial_5_simulate_CCCV_cycling_live.nblink" rel="edit" title="Edit this page">
+    <svg><use href="#svg-pencil"></use></svg>
+    <span class="visually-hidden">Edit this page</span>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <div class="admonition note" id="tutorial-5-simulate-cccv-cycling-live">
+<p class="admonition-title">Note</p>
+<p>This notebook is already available in your BattMo installation. In Matlab, run</p>
+<div class="highlight-matlab notranslate"><div class="highlight"><pre><span></span><span class="nb">open</span><span class="w"> </span><span class="n">tutorial_5_simulate_CCCV_cycling_live</span>
+</pre></div>
+</div>
+</div>
+<section id="Tutorial-5---Simulate-CC-CV-Cycling">
+<h1>Tutorial 5 - Simulate CC-CV Cycling<a class="headerlink" href="#Tutorial-5---Simulate-CC-CV-Cycling" title="Link to this heading">¶</a></h1>
+<section id="Introduction">
+<h2>Introduction<a class="headerlink" href="#Introduction" title="Link to this heading">¶</a></h2>
+<p>In this tutorial, we will use a P2D model to simulate CC-CV cycling. After completing this tutorial, you should have a working knowledge of:</p>
+<ul class="simple">
+<li><p>How to define and modify cycling protocols in BattMo</p></li>
+</ul>
+<p>We’ll use the same model from Tutorial 1.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
+</pre></div>
+</div>
+<div class="input_area highlight-matlab notranslate"><div class="highlight"><pre><span></span><span class="n">jsonstruct</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">parseBattmoJson</span><span class="p">(</span><span class="s">'Examples/jsondatafiles/sample_input.json'</span><span class="p">);</span>
+</pre></div>
+</div>
+</div>
+<p>Parameters are defined in the JSON parameter file and parsed into the MATLAB structure. Once the JSON file has been read into MATLAB as a jsonstruct, its properties can be modified programmatically.</p>
+</section>
+<section id="Explore-the-Control-Definition">
+<h2>Explore the Control Definition<a class="headerlink" href="#Explore-the-Control-Definition" title="Link to this heading">¶</a></h2>
+<p>Let’s begin by reviewing the control protocol in BattMo, with the command:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
+</pre></div>
+</div>
+<div class="input_area highlight-matlab notranslate"><div class="highlight"><pre><span></span><span class="nb">disp</span><span class="p">(</span><span class="n">jsonstruct</span><span class="p">.</span><span class="n">Control</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+         controlPolicy: &#39;CCDischarge&#39;
+                 DRate: 1
+    lowerCutoffVoltage: 3
+    upperCutoffVoltage: 4.100000000000000
+             dIdtLimit: 0.010000000000000
+             dEdtLimit: 0.010000000000000
+            rampupTime: 0.100000000000000
+</pre></div></div>
+</div>
+<p>We see that the default control protocol is set to a constant current (galvanostatic) discharge. To change to a CC-CV cycling protocol, we can use the command:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
+</pre></div>
+</div>
+<div class="input_area highlight-matlab notranslate"><div class="highlight"><pre><span></span><span class="n">cccv_control_protocol</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">parseBattmoJson</span><span class="p">(</span><span class="s">'cccv_control.json'</span><span class="p">);</span>
+<span class="n">jsonstruct_modified</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">mergeStructs</span><span class="p">({</span><span class="n">cccv_control_protocol</span><span class="p">,</span><span class="w"> </span><span class="n">jsonstruct</span><span class="p">});</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+mergeStructs: Parameter Control.controlPolicy is assigned twice with different values. Value from first jsonstruct is used.
+mergeStructs: Parameter Control.lowerCutoffVoltage is assigned twice with different values 2.8 and 3, relative difference is 0.0344828. Value from first jsonstruct is used.
+mergeStructs: Parameter Control.upperCutoffVoltage is assigned twice with different values 4.2 and 4.1, relative difference is 0.0120482. Value from first jsonstruct is used.
+mergeStructs: Parameter Control.dIdtLimit is assigned twice with different values 2e-06 and 0.01, relative difference is 0.9996. Value from first jsonstruct is used.
+mergeStructs: Parameter Control.dEdtLimit is assigned twice with different values 2e-06 and 0.01, relative difference is 0.9996. Value from first jsonstruct is used.
+</pre></div></div>
+</div>
+<p>Now we can explore the modified control protocol definition with the command:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
+</pre></div>
+</div>
+<div class="input_area highlight-matlab notranslate"><div class="highlight"><pre><span></span><span class="nb">disp</span><span class="p">(</span><span class="n">jsonstruct_modified</span><span class="p">.</span><span class="n">Control</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+         controlPolicy: &#39;CCCV&#39;
+        initialControl: &#39;discharging&#39;
+        numberOfCycles: 5
+                 CRate: 0.500000000000000
+                 DRate: 1
+    lowerCutoffVoltage: 2.800000000000000
+    upperCutoffVoltage: 4.200000000000000
+             dIdtLimit: 2.000000000000000e-06
+             dEdtLimit: 2.000000000000000e-06
+            rampupTime: 0.100000000000000
+</pre></div></div>
+</div>
+<p>Let’s run the simulation and plot the cell voltage curve.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
+</pre></div>
+</div>
+<div class="input_area highlight-matlab notranslate"><div class="highlight"><pre><span></span><span class="c">% run the simulation</span>
+<span class="n">output</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">runBattery</span><span class="p">(</span><span class="n">jsonstruct_modified</span><span class="p">);</span>
+</pre></div>
+</div>
+</div>
+<p>get the states</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
+</pre></div>
+</div>
+<div class="input_area highlight-matlab notranslate"><div class="highlight"><pre><span></span><span class="n">states</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">output</span><span class="p">.</span><span class="n">states</span><span class="p">;</span>
+
+<span class="c">% extract the time and voltage quantities</span>
+<span class="nb">time</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">cellfun</span><span class="p">(@(</span><span class="n">state</span><span class="p">)</span><span class="w"> </span><span class="n">state</span><span class="p">.</span><span class="n">time</span><span class="p">,</span><span class="w"> </span><span class="n">states</span><span class="p">);</span>
+<span class="n">voltage</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">cellfun</span><span class="p">(@(</span><span class="n">state</span><span class="p">)</span><span class="w"> </span><span class="n">state</span><span class="p">.(</span><span class="s">'Control'</span><span class="p">).</span><span class="n">E</span><span class="p">,</span><span class="w"> </span><span class="n">states</span><span class="p">);</span>
+<span class="n">current</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">cellfun</span><span class="p">(@(</span><span class="n">state</span><span class="p">)</span><span class="w"> </span><span class="n">state</span><span class="p">.(</span><span class="s">'Control'</span><span class="p">).</span><span class="n">I</span><span class="p">,</span><span class="w"> </span><span class="n">states</span><span class="p">);</span>
+
+<span class="c">% calculate the capacity</span>
+<span class="n">capacity</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">time</span><span class="w"> </span><span class="o">.*</span><span class="w"> </span><span class="n">current</span><span class="p">;</span>
+
+<span class="c">% plot the discharge curve in the figure</span>
+<span class="nb">plot</span><span class="p">(</span><span class="nb">time</span><span class="o">/</span><span class="nb">hour</span><span class="p">,</span><span class="w"> </span><span class="n">voltage</span><span class="p">,</span><span class="w"> </span><span class="s">'-'</span><span class="p">,</span><span class="w"> </span><span class="s">'linewidth'</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span>
+
+<span class="c">% add plot annotations</span>
+<span class="nb">xlabel</span><span class="p">(</span><span class="s">'Capacity  /  mA \cdot h'</span><span class="p">)</span>
+<span class="nb">ylabel</span><span class="p">(</span><span class="s">'Cell Voltage  /  V'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
+</pre></div>
+</div>
+<div class="output_area rendered_html docutils container">
+<center><img src="data:image/png;base64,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" width="471" alt="figure_0.png"></center></div>
+</div>
+</section>
+<section id="Summary">
+<h2>Summary<a class="headerlink" href="#Summary" title="Link to this heading">¶</a></h2>
+<p>In this tutorial, we explored how to modify material parameters in BattMo.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
+</pre></div>
+</div>
+<div class="input_area highlight-matlab notranslate"><div class="highlight"><pre><span></span><span class="cm">%{</span>
+<span class="cm">Copyright 2021-2026 SINTEF Industry, Sustainable Energy Technology</span>
+<span class="cm">and SINTEF Digital, Mathematics &amp; Cybernetics.</span>
+
+<span class="cm">This file is part of The Battery Modeling Toolbox BattMo</span>
+
+<span class="cm">BattMo is free software: you can redistribute it and/or modify</span>
+<span class="cm">it under the terms of the GNU General Public License as published by</span>
+<span class="cm">the Free Software Foundation, either version 3 of the License, or</span>
+<span class="cm">(at your option) any later version.</span>
+
+<span class="cm">BattMo is distributed in the hope that it will be useful,</span>
+<span class="cm">but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
+<span class="cm">MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
+<span class="cm">GNU General Public License for more details.</span>
+
+<span class="cm">You should have received a copy of the GNU General Public License</span>
+<span class="cm">along with BattMo.  If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
+<span class="cm">%}</span>
+</pre></div>
+</div>
+</div>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="tutorial_6_simulate_thermal_performance_live.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Tutorial 6 - Simulate Thermal Performance</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="tutorial_4_modify_material_parameters_live.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Tutorial 4 - Modify Material Parameters</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2021-2026
+            </div>
+            Made with 
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Tutorial 5 - Simulate CC-CV Cycling</a><ul>
+<li><a class="reference internal" href="#Introduction">Introduction</a></li>
+<li><a class="reference internal" href="#Explore-the-Control-Definition">Explore the Control Definition</a></li>
+<li><a class="reference internal" href="#Summary">Summary</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script>window.MathJax = {"loader": {"load": ["[tex]/mhchem"]}, "tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true, "packages": {"[+]": ["mhchem"]}}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    </body>
+</html>
